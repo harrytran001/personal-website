@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harry Tran — Fullstack Developer &amp; AI Engineer</title>
+    <meta
+      name="description"
+      content="Harry Tran — Fullstack Developer and AI Engineer at Asurion. NTU Computer Science, Honours (Highest Distinction)."
+    />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Blocking theme init — must run before first paint to prevent flash of
+      incorrect theme. Reads persisted preference, falls back to OS setting.
+    -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('ht-theme');
+          var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (s === 'dark' || (!s && d)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (_) {
+          /* localStorage may be unavailable in private mode */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+version: 2
+
+updates:
+  # JavaScript / TypeScript dependencies managed by pnpm.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Asia/Singapore
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - javascript
+    commit-message:
+      prefix: chore
+      prefix-development: chore(dev)
+      include: scope
+    groups:
+      react:
+        patterns:
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+      vite:
+        patterns:
+          - vite
+          - '@vitejs/*'
+      eslint:
+        patterns:
+          - eslint
+          - '@eslint/*'
+          - 'eslint-plugin-*'
+          - 'typescript-eslint'
+      types:
+        patterns:
+          - '@types/*'
+        exclude-patterns:
+          - '@types/react'
+          - '@types/react-dom'
+    ignore:
+      # Major upgrades land in their own PRs so we can review breaking changes.
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
+
+  # GitHub Actions used by the workflows below.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Asia/Singapore
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns:
+          - '*'
